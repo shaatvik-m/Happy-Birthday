@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday // purple &amp; pink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* If you have an SM Classic font file in your GitHub repo, upload it (e.g., SMClassic.woff2)
+       and uncomment the @font-face block below so browsers load it directly. */
+    /*
+    @font-face {
+      font-family: 'SM Classic';
+      src: url('SMClassic.woff2') format('woff2'),
+           url('SMClassic.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    */
+
+    :root {
+      --bg-color: #100918;
+      --card-bg: #190e26;
+      --paper-bg: #201230;
+      --text-main: #f7eef8;
+      --text-muted: #b9a3c7;
+      --purple-accent: #9d4edd;
+      --pink-accent: #ff5da2;
+      --glow-mix: rgba(255, 93, 162, 0.22);
+      --border-subtle: rgba(255, 180, 225, 0.14);
+      --font-display: 'SM Classic', 'Playfair Display', Georgia, serif;
+      --font-body: 'SM Classic', 'Plus Jakarta Sans', -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.75;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      padding: 2rem 1rem 5rem;
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    .ambient-light {
+      position: fixed;
+      top: -15%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 640px;
+      height: 640px;
+      background: radial-gradient(circle, var(--glow-mix) 0%, rgba(157, 78, 221, 0.15) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.75rem;
+      margin-bottom: 2rem;
+      letter-spacing: 0.05em;
+    }
+
+    .rec-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background-color: var(--pink-accent);
+      border-radius: 50%;
+      margin-right: 6px;
+      box-shadow: 0 0 10px var(--pink-accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .bday-banner {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .bday-kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .bday-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 7vw, 3.6rem);
+      line-height: 1.15;
+      background: linear-gradient(135deg, #f8b4d9 0%, var(--pink-accent) 45%, #c77dff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+    }
+
+    .cassette-player {
+      background: linear-gradient(145deg, var(--card-bg), #140b1f);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 20px 45px rgba(20, 4, 36, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .tape-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .tape-label {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--pink-accent);
+      letter-spacing: 0.02em;
+    }
+
+    .tape-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .tape-deck {
+      background: #11081b;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.9rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .reels {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .reel {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px dashed var(--purple-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.3s;
+    }
+
+    .reel::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--pink-accent);
+    }
+
+    .playing .reel {
+      animation: spin 3.5s linear infinite;
+      border-color: var(--pink-accent);
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    .play-btn {
+      background: linear-gradient(135deg, var(--purple-accent), var(--pink-accent));
+      color: #ffffff;
+      border: none;
+      padding: 0.6rem 1.15rem;
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .play-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .letter-card {
+      background: linear-gradient(180deg, var(--paper-bg), #160c22);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 2.5rem 2.2rem;
+      box-shadow: 0 25px 55px rgba(16, 3, 29, 0.7);
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .letter-date {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .letter-greeting {
+      font-family: var(--font-display);
+      font-size: 2.05rem;
+      color: var(--pink-accent);
+      margin-bottom: 1.25rem;
+      font-weight: 600;
+    }
+
+    .letter-body p {
+      margin-bottom: 1.35rem;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .letter-signoff {
+      margin-top: 2rem;
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      color: #e0aaff;
+    }
+
+    .gallery-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .polaroid {
+      background: #f9effc;
+      padding: 0.75rem 0.75rem 2.2rem;
+      border-radius: 6px;
+      box-shadow: 0 15px 30px rgba(14, 3, 26, 0.75);
+      color: #241236;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .polaroid:nth-child(1) { transform: rotate(-2.5deg); }
+    .polaroid:nth-child(2) { transform: rotate(2deg); }
+    .polaroid:nth-child(3) { transform: rotate(-1.5deg); }
+    .polaroid:nth-child(4) { transform: rotate(2.2deg); }
+    .polaroid:nth-child(5) { transform: rotate(-2deg); }
+    .polaroid:nth-child(6) { transform: rotate(1.8deg); }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.04);
+      z-index: 10;
+    }
+
+    .polaroid-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background-color: #28143d;
+      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e4c7f7;
+      font-size: 0.78rem;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .polaroid-caption {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      text-align: center;
+      margin-top: 0.65rem;
+      color: #3a145c;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      opacity: 0.8;
+    }
+
+    @media (max-width: 500px) {
+      .letter-card {
+        padding: 1.75rem 1.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="noise"></div>
+  <div class="ambient-light"></div>
+
+  <div class="container">
+    <div class="status-bar">
+      <div><span class="rec-dot"></span>HAPPY BIRTHDAY // SIDE A</div>
+      <div id="clock">12:00 AM</div>
+    </div>
+
+    <header class="bday-banner">
+      <div class="bday-kicker">a special day note</div>
+      <h1 class="bday-heading">Happy Birthday</h1>
+    </header>
+
+    <div class="cassette-player" id="playerBox">
+      <div class="tape-header">
+        <div>
+          <div class="tape-label">Happy Birthday — birthday mixtape</div>
+          <div class="tape-sub">press play before reading</div>
+        </div>
+        <button class="play-btn" id="playBtn">▶ PLAY</button>
+      </div>
+
+      <div class="tape-deck">
+        <div class="reels">
+          <div class="reel"></div>
+          <div class="reel"></div>
+        </div>
+        <div class="tape-sub" id="trackStatus">PAUSED // 00:00</div>
+      </div>
+
+      <audio id="bgMusic" loop>
+        <source src="song.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+
+    <main class="letter-card">
+      <span class="letter-date">Happy Birthday • for your eyes only</span>
+      <h2 class="letter-greeting">Happy Birthday, [Her Name],</h2>
+
+      <div class="letter-body">
+        <p>
+          Happy Birthday! I wanted to make something a little different for your day, so I put together this corner of the internet with your favorite colors and a few snapshots.
+        </p>
+        <p>
+          Every time we talk or hang out, it easily ends up being the best part of my day. There’s something effortless about being around you that I really appreciate, and I hope today brings you everything you’ve been hoping for.
+        </p>
+        <p>
+          Wishing you a year full of good energy, big laughs, and memories worth keeping. Happy Birthday again—whenever you're free next, let me celebrate with you properly.
+        </p>
+      </div>
+
+      <div class="letter-signoff">
+        — Happy Birthday, [Your Name]
+      </div>
+    </main>
+
+    <div class="gallery-title">Happy Birthday snapshots (01–06)</div>
+    <div class="polaroid-grid">
+      <!-- Replace each <div class="polaroid-img"> with <img src="pic1.jpg" class="polaroid-img" alt="memory 1"> etc. -->
+      <div class="polaroid">
+        <div class="polaroid-img">[ add photo 01 here ]</div>
+        <div class="polaroid-caption">Happy Birthday</div>
+      </div>
+
+      <div class="polaroid">
+        <div class="polaroid-img">[ add photo 02 here ]</div>
+        <div class="polaroid-caption">core memory</div>
+      </div>
+
+      <div class="polaroid">
+        <div class="polaroid-img">[ add photo 03 here ]</div>
+        <div class="polaroid-caption">late night laugh</div>
+      </div>
+
+      <div class="polaroid">
+        <div class="polaroid-img">[ add photo 04 here ]</div>
+        <div class="polaroid-caption">favorite frame</div>
+      </div>
+
+      <div class="polaroid">
+        <div class="polaroid-img">[ add photo 05 here ]</div>
+        <div class="polaroid-caption">main character</div>
+      </div>
+
+      <div class="polaroid">
+        <div class="polaroid-img">[ add photo 06 here ]</div>
+        <div class="polaroid-caption">here's to this year</div>
+      </div>
+    </div>
+
+    <footer>
+      Happy Birthday • hosted on github
+    </footer>
+  </div>
+
+  <script>
+    const playBtn = document.getElementById('playBtn');
+    const bgMusic = document.getElementById('bgMusic');
+    const playerBox = document.getElementById('playerBox');
+    const trackStatus = document.getElementById('trackStatus');
+
+    let isPlaying = false;
+
+    playBtn.addEventListener('click', () => {
+      if (!isPlaying) {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          playBtn.textContent = '❚❚ PAUSE';
+          playerBox.classList.add('playing');
+          trackStatus.textContent = 'PLAYING // SIDE A';
+        }).catch(() => {
+          isPlaying = true;
+          playBtn.textContent = '❚❚ PAUSE';
+          playerBox.classList.add('playing');
+          trackStatus.textContent = 'SPINNING (ADD SONG.MP3)';
+        });
+      } else {
+        bgMusic.pause();
+        isPlaying = false;
+        playBtn.textContent = '▶ PLAY';
+        playerBox.classList.remove('playing');
+        trackStatus.textContent = 'PAUSED';
+      }
+    });
+
+    function updateClock() {
+      const now = new Date();
+      let hours = now.getHours();
+      let minutes = now.getMinutes();
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12 || 12;
+      minutes = minutes < 10 ? '0' + minutes : minutes;
+      document.getElementById('clock').textContent = `${hours}:${minutes} ${ampm}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+</html>
