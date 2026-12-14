@@ -267,61 +267,49 @@
     .gallery-title {
       font-size: 0.82rem;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       color: var(--text-muted);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
       text-align: center;
     }
 
     .polaroid-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.35rem;
       margin-bottom: 3rem;
     }
 
     .polaroid {
-      background: #f9effc;
-      padding: 0.75rem 0.75rem 2.2rem;
-      border-radius: 6px;
-      box-shadow: 0 15px 30px rgba(14, 3, 26, 0.75);
-      color: #241236;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-      cursor: pointer;
+      background: linear-gradient(160deg, #fbf3fe, #f2dff9);
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 180, 225, 0.35);
+      box-shadow: 0 16px 32px rgba(14, 3, 26, 0.78);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      overflow: hidden;
     }
 
     .polaroid:nth-child(1) { transform: rotate(-2.5deg); }
-    .polaroid:nth-child(2) { transform: rotate(2deg); }
+    .polaroid:nth-child(2) { transform: rotate(1.8deg); }
     .polaroid:nth-child(3) { transform: rotate(-1.5deg); }
     .polaroid:nth-child(4) { transform: rotate(2.2deg); }
     .polaroid:nth-child(5) { transform: rotate(-2deg); }
-    .polaroid:nth-child(6) { transform: rotate(1.8deg); }
+    .polaroid:nth-child(6) { transform: rotate(1.5deg); }
 
     .polaroid:hover {
-      transform: rotate(0deg) scale(1.04);
+      transform: rotate(0deg) translateY(-4px) scale(1.03);
+      box-shadow: 0 22px 40px rgba(255, 93, 162, 0.24);
       z-index: 10;
     }
 
     .polaroid-img {
       width: 100%;
       aspect-ratio: 1 / 1;
-      background-color: #28143d;
+      display: block;
       object-fit: cover;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #e4c7f7;
-      font-size: 0.78rem;
-      text-align: center;
-      padding: 1rem;
-    }
-
-    .polaroid-caption {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      text-align: center;
-      margin-top: 0.65rem;
-      color: #3a145c;
+      border-radius: 4px;
+      background: #241138;
     }
 
     footer {
@@ -329,6 +317,13 @@
       font-size: 0.78rem;
       color: var(--text-muted);
       opacity: 0.8;
+    }
+
+    @media (max-width: 640px) {
+      .polaroid-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
     }
 
     @media (max-width: 500px) {
@@ -397,37 +392,30 @@
       </div>
     </main>
 
-    <div class="gallery-title">Happy Birthday snapshots (01–06)</div>
+    <div class="gallery-title">snapshots</div>
     <div class="polaroid-grid">
-      <!-- Replace each <div class="polaroid-img"> with <img src="pic1.jpg" class="polaroid-img" alt="memory 1"> etc. -->
       <div class="polaroid">
-        <div class="polaroid-img">[ add photo 01 here ]</div>
-        <div class="polaroid-caption">Happy Birthday</div>
+        <img src="photo1.jpeg" class="polaroid-img" alt="photo 1" onerror="this.alt='photo1.jpeg missing'" />
       </div>
 
       <div class="polaroid">
-        <div class="polaroid-img">[ add photo 02 here ]</div>
-        <div class="polaroid-caption">core memory</div>
+        <img src="photo2.jpeg" class="polaroid-img" alt="photo 2" onerror="this.alt='photo2.jpeg missing'" />
       </div>
 
       <div class="polaroid">
-        <div class="polaroid-img">[ add photo 03 here ]</div>
-        <div class="polaroid-caption">late night laugh</div>
+        <img src="photo3.jpeg" class="polaroid-img" alt="photo 3" onerror="this.alt='photo3.jpeg missing'" />
       </div>
 
       <div class="polaroid">
-        <div class="polaroid-img">[ add photo 04 here ]</div>
-        <div class="polaroid-caption">favorite frame</div>
+        <img src="photo4.jpeg" class="polaroid-img" alt="photo 4" onerror="this.alt='photo4.jpeg missing'" />
       </div>
 
       <div class="polaroid">
-        <div class="polaroid-img">[ add photo 05 here ]</div>
-        <div class="polaroid-caption">main character</div>
+        <img src="photo5.jpeg" class="polaroid-img" alt="photo 5" onerror="this.alt='photo5.jpeg missing'" />
       </div>
 
       <div class="polaroid">
-        <div class="polaroid-img">[ add photo 06 here ]</div>
-        <div class="polaroid-caption">here's to this year</div>
+        <img src="photo6.jpeg" class="polaroid-img" alt="photo 6" onerror="this.alt='photo6.jpeg missing'" />
       </div>
     </div>
 
