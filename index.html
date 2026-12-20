@@ -274,6 +274,31 @@
       color: #e0aaff;
     }
 
+    .closing-note-box {
+      width: 100%;
+      background: linear-gradient(145deg, var(--card-bg), #140b1f);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      margin: -1rem 0 3rem;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(16, 3, 29, 0.55);
+    }
+
+    .closing-note-main {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--text-main);
+      margin-bottom: 0.65rem;
+      line-height: 1.5;
+    }
+
+    .closing-note-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+
     .gallery-title {
       font-size: 0.82rem;
       text-transform: uppercase;
@@ -441,18 +466,23 @@
       </div>
     </main>
 
+    <div class="closing-note-box">
+      <p class="closing-note-main">This is my last sign of genuine love and i am afraid but we will see what happens</p>
+      <p class="closing-note-meta">last updated at 2:56 PM 20th December</p>
+    </div>
+
     <div class="gallery-title">snapshots</div>
     <div class="polaroid-grid">
       <div class="polaroid">
-        <img src="photo1.jpg" class="polaroid-img" alt="photo 1" onerror="this.alt='photo1.jpeg missing'" />
+        <img src="photo1.jpg" class="polaroid-img" alt="photo 1" onerror="this.alt='photo1.jpg missing'" />
       </div>
 
       <div class="polaroid">
-        <img src="photo2.jpg" class="polaroid-img" alt="photo 2" onerror="this.alt='photo2.jpeg missing'" />
+        <img src="photo2.jpg" class="polaroid-img" alt="photo 2" onerror="this.alt='photo2.jpg missing'" />
       </div>
 
       <div class="polaroid">
-        <img src="photo3.jpg" class="polaroid-img" alt="photo 3" onerror="this.alt='photo3.jpeg missing'" />
+        <img src="photo3.jpg" class="polaroid-img" alt="photo 3" onerror="this.alt='photo3.jpg missing'" />
       </div>
 
       <div class="polaroid">
@@ -482,7 +512,6 @@
         </div>
       </div>
     </section>
-          
 
     <footer>
       Happy Birthday • hosted on github
